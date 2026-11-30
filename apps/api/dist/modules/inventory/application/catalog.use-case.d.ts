@@ -69,9 +69,9 @@ export declare class CatalogUseCase {
         createdAt: Date;
         name: string;
         code: string;
+        minMarginPercent: Prisma.Decimal;
         parentId: string | null;
         maxShrinkagePercent: Prisma.Decimal;
-        minMarginPercent: Prisma.Decimal;
     }[]>;
     createBrand(actor: AuthenticatedUser, name: string, ipAddress?: string): Promise<Result<never, DomainError> | Result<{
         id: string;
@@ -101,8 +101,8 @@ export declare class CatalogUseCase {
     }): Promise<FastSearchRow[]>;
     getProductDetail(productId: string): Promise<Result<never, DomainError> | Result<{
         taxRule: {
-            isActive: boolean;
             id: string;
+            isActive: boolean;
             createdAt: Date;
             name: string;
             code: string;
@@ -116,9 +116,9 @@ export declare class CatalogUseCase {
             createdAt: Date;
             name: string;
             code: string;
+            minMarginPercent: Prisma.Decimal;
             parentId: string | null;
             maxShrinkagePercent: Prisma.Decimal;
-            minMarginPercent: Prisma.Decimal;
         };
         brand: {
             id: string;
@@ -132,8 +132,8 @@ export declare class CatalogUseCase {
                     code: string;
                 };
             } & {
-                isActive: boolean;
                 id: string;
+                isActive: boolean;
                 warehouseId: string;
                 zone: string;
                 aisle: string;
@@ -153,10 +153,10 @@ export declare class CatalogUseCase {
                 code: string;
             };
         } & {
-            averageCost: Prisma.Decimal;
             id: string;
             updatedAt: Date;
             warehouseId: string;
+            averageCost: Prisma.Decimal;
             productId: string;
             physicalQty: Prisma.Decimal;
             availableQty: Prisma.Decimal;
@@ -239,13 +239,12 @@ export declare class CatalogUseCase {
             relationType: string;
         })[];
     } & {
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
         description: string | null;
-        minMarginPercent: Prisma.Decimal | null;
         sku: string;
         manufacturerRef: string | null;
         categoryId: string;
@@ -256,6 +255,7 @@ export declare class CatalogUseCase {
         weightKg: Prisma.Decimal;
         volumeM3: Prisma.Decimal;
         baseSalePrice: Prisma.Decimal;
+        minMarginPercent: Prisma.Decimal | null;
         isKit: boolean;
         requiresSerial: boolean;
         isCuttable: boolean;

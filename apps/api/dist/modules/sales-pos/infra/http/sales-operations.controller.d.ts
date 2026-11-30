@@ -20,9 +20,9 @@ export declare class SalesOperationsController {
         storageDays: number;
         exceedsStoragePolicy: boolean;
         customer: {
-            fullName: string;
             id: string;
             phone: string | null;
+            fullName: string;
             taxId: string;
         };
         pendingItems: {
@@ -39,8 +39,8 @@ export declare class SalesOperationsController {
     listDispatches(status?: DispatchStatus, zone?: string): Promise<({
         invoice: {
             customer: {
-                fullName: string;
                 phone: string | null;
+                fullName: string;
                 taxId: string;
             };
             fullNumber: string;
@@ -50,8 +50,8 @@ export declare class SalesOperationsController {
         id: string;
         createdAt: Date;
         zone: string | null;
-        status: import("@prisma/client").$Enums.DispatchStatus;
         invoiceId: string;
+        status: import("@prisma/client").$Enums.DispatchStatus;
         orderNumber: string;
         driverName: string | null;
         vehiclePlate: string | null;

@@ -47,8 +47,8 @@ export declare class CustomerPricingUseCase {
             customers: number;
         };
     } & {
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         name: string;
         code: string;
         segment: import("@prisma/client").$Enums.CustomerSegment;
@@ -80,13 +80,13 @@ export declare class CustomerPricingUseCase {
             code: string;
         } | null;
     } & {
-        fullName: string;
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         phone: string | null;
         email: string | null;
+        fullName: string;
         taxId: string;
         segment: import("@prisma/client").$Enums.CustomerSegment;
         priceListId: string | null;

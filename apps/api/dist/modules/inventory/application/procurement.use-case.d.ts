@@ -54,8 +54,8 @@ export declare class ProcurementUseCase {
     constructor(prisma: PrismaService, ledger: InventoryLedgerService, uow: UnitOfWorkPort, auditLogger: AuditLoggerPort);
     createSupplier(actor: AuthenticatedUser, input: CreateSupplierInput, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;
     listSuppliers(): Promise<{
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         phone: string | null;
         email: string | null;
@@ -126,27 +126,27 @@ export declare class ProcurementUseCase {
                 }[];
             };
         } & {
-            orderedQty: import("@prisma/client/runtime/client").Decimal;
             id: string;
+            orderedQty: import("@prisma/client/runtime/client").Decimal;
             productId: string;
-            factorToBase: import("@prisma/client/runtime/client").Decimal;
-            purchaseOrderId: string;
             uomCode: string;
-            receivedQty: import("@prisma/client/runtime/client").Decimal;
+            factorToBase: import("@prisma/client/runtime/client").Decimal;
             unitPrice: import("@prisma/client/runtime/client").Decimal;
+            purchaseOrderId: string;
+            receivedQty: import("@prisma/client/runtime/client").Decimal;
         })[];
         id: string;
         createdAt: Date;
         warehouseId: string;
+        createdBy: string;
         status: import("@prisma/client").$Enums.PurchaseOrderStatus;
-        approvedBy: string | null;
-        orderNumber: string;
-        supplierId: string;
-        expectedAt: Date | null;
         subtotal: import("@prisma/client/runtime/client").Decimal;
         taxTotal: import("@prisma/client/runtime/client").Decimal;
+        supplierId: string;
+        approvedBy: string | null;
+        orderNumber: string;
+        expectedAt: Date | null;
         total: import("@prisma/client/runtime/client").Decimal;
-        createdBy: string;
     }, never>>;
     registerBlindReceipt(actor: AuthenticatedUser, input: BlindGoodsReceiptInput, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;
     approveDiscrepantReceipt(actor: AuthenticatedUser, goodsReceiptId: string, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;

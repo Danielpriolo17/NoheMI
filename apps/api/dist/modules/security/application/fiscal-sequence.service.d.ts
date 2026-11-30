@@ -49,8 +49,8 @@ export declare class FiscalSequenceService {
     }, ipAddress?: string): Promise<Result<ResolutionAlertStatus, DomainError>>;
     listResolutions(branchId?: string): Promise<ResolutionAlertStatus[]>;
     listTaxRules(): Promise<{
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         name: string;
         code: string;
