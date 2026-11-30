@@ -39,9 +39,9 @@ export declare class PosTerminalUseCase {
             prefix: string;
         } | null;
     } & {
+        id: string;
         branchId: string;
         isActive: boolean;
-        id: string;
         createdAt: Date;
         name: string;
         code: string;
@@ -65,11 +65,11 @@ export declare class PosTerminalUseCase {
             code: string;
         };
     } & {
-        userId: string;
-        terminalId: string;
         id: string;
         createdAt: Date;
+        terminalId: string;
         reason: string;
+        userId: string;
         shiftId: string | null;
         isAuthorized: boolean;
     })[]>;

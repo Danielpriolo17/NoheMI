@@ -15,19 +15,19 @@ export declare class SecurityAdminController {
     constructor(userUseCase: UserManagementUseCase, orgUseCase: OrganizationUseCase, fiscalService: FiscalSequenceService, posTerminalUseCase: PosTerminalUseCase, prisma: PrismaService);
     createUser(actor: AuthenticatedUser, dto: CreateUserDto, req: Request): Promise<Record<string, unknown>>;
     listUsers(branchId?: string): Promise<{
-        username: string;
-        fullName: string;
-        branchId: string;
-        isActive: boolean;
         role: {
+            name: string;
+            code: import("@prisma/client").$Enums.RoleCode;
             canViewCosts: boolean;
             canViewCashExpected: boolean;
             canApproveOverride: boolean;
-            name: string;
-            code: import("@prisma/client").$Enums.RoleCode;
         };
         id: string;
+        branchId: string;
+        isActive: boolean;
+        username: string;
         email: string;
+        fullName: string;
         allowedWorkStart: string | null;
         allowedWorkEnd: string | null;
         lastActivityAt: Date | null;
@@ -35,9 +35,9 @@ export declare class SecurityAdminController {
     listRoles(): Promise<({
         permissions: ({
             permission: {
-                resource: string;
                 id: string;
                 description: string;
+                resource: string;
                 action: string;
             };
         } & {
@@ -47,20 +47,20 @@ export declare class SecurityAdminController {
             maskedSensitive: boolean;
         })[];
     } & {
-        canViewCosts: boolean;
-        canViewCashExpected: boolean;
-        canApproveOverride: boolean;
         id: string;
         createdAt: Date;
         name: string;
         code: import("@prisma/client").$Enums.RoleCode;
+        canViewCosts: boolean;
+        canViewCashExpected: boolean;
+        canApproveOverride: boolean;
     })[]>;
     createBranch(actor: AuthenticatedUser, dto: CreateBranchDto, req: Request): Promise<Record<string, unknown>>;
     listBranches(): Promise<({
         warehouses: {
+            id: string;
             branchId: string;
             isActive: boolean;
-            id: string;
             createdAt: Date;
             updatedAt: Date;
             name: string;
@@ -71,8 +71,8 @@ export declare class SecurityAdminController {
             allowsReceiving: boolean;
         }[];
     } & {
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
@@ -84,8 +84,8 @@ export declare class SecurityAdminController {
     createWarehouse(actor: AuthenticatedUser, dto: CreateWarehouseDto, req: Request): Promise<Record<string, unknown>>;
     createLocation(actor: AuthenticatedUser, dto: CreateLocationDto, req: Request): Promise<Record<string, unknown>>;
     listLocations(warehouseId: string): Promise<{
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         warehouseId: string;
         zone: string;
         aisle: string;
@@ -97,8 +97,8 @@ export declare class SecurityAdminController {
     listResolutions(branchId?: string): Promise<import("../../application/fiscal-sequence.service").ResolutionAlertStatus[]>;
     createTaxRule(actor: AuthenticatedUser, dto: CreateTaxRuleDto, req: Request): Promise<Record<string, unknown>>;
     listTaxRules(): Promise<{
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         name: string;
         code: string;
@@ -125,9 +125,9 @@ export declare class SecurityAdminController {
             prefix: string;
         } | null;
     } & {
+        id: string;
         branchId: string;
         isActive: boolean;
-        id: string;
         createdAt: Date;
         name: string;
         code: string;
@@ -146,20 +146,20 @@ export declare class SecurityAdminController {
             code: string;
         };
     } & {
-        userId: string;
-        terminalId: string;
         id: string;
         createdAt: Date;
+        terminalId: string;
         reason: string;
+        userId: string;
         shiftId: string | null;
         isAuthorized: boolean;
     })[]>;
     listAuditLogs(module?: string, entityName?: string, limitRaw?: string): Promise<{
         id: string;
-        userId: string | null;
         branchId: string | null;
-        terminalId: string | null;
         createdAt: Date;
+        terminalId: string | null;
+        userId: string | null;
         action: string;
         module: string;
         entityName: string;

@@ -1,1 +1,9 @@
-{ "name": "monorepo-root", "private": true }
+{
+  "name": "nohemi-erp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:api": "pnpm --filter api build",
+    "dev:api": "pnpm --filter api start:dev"
+  }
+}

@@ -33,8 +33,11 @@ async function bootstrap(): Promise<void> {
     .addBearerAuth()
     .build();
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
+  type SwaggerApp = Parameters<typeof SwaggerModule.createDocument>[0];
+  const swaggerApp = app as unknown as SwaggerApp;
+
+  const document = SwaggerModule.createDocument(swaggerApp, swaggerConfig);
+  SwaggerModule.setup('docs', swaggerApp, document);
 
   const port = Number(process.env.PORT ?? 3001);
   await app.listen(port);

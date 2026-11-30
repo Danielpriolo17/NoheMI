@@ -23,19 +23,19 @@ export declare class UserManagementUseCase {
     constructor(prisma: PrismaService, hasher: PasswordHasherPort, auditLogger: AuditLoggerPort);
     createUser(actor: AuthenticatedUser, input: CreateUserInput, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;
     listUsers(branchId?: string): Promise<{
-        username: string;
-        fullName: string;
-        branchId: string;
-        isActive: boolean;
         role: {
+            name: string;
+            code: import("@prisma/client").$Enums.RoleCode;
             canViewCosts: boolean;
             canViewCashExpected: boolean;
             canApproveOverride: boolean;
-            name: string;
-            code: import("@prisma/client").$Enums.RoleCode;
         };
         id: string;
+        branchId: string;
+        isActive: boolean;
+        username: string;
         email: string;
+        fullName: string;
         allowedWorkStart: string | null;
         allowedWorkEnd: string | null;
         lastActivityAt: Date | null;
@@ -43,9 +43,9 @@ export declare class UserManagementUseCase {
     listRoles(): Promise<({
         permissions: ({
             permission: {
-                resource: string;
                 id: string;
                 description: string;
+                resource: string;
                 action: string;
             };
         } & {
@@ -55,12 +55,12 @@ export declare class UserManagementUseCase {
             maskedSensitive: boolean;
         })[];
     } & {
-        canViewCosts: boolean;
-        canViewCashExpected: boolean;
-        canApproveOverride: boolean;
         id: string;
         createdAt: Date;
         name: string;
         code: import("@prisma/client").$Enums.RoleCode;
+        canViewCosts: boolean;
+        canViewCashExpected: boolean;
+        canApproveOverride: boolean;
     })[]>;
 }
