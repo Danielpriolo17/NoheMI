@@ -1,12 +1,17 @@
 packages:
   - "apps/*"
+
+overrides:
+  "proper-lockfile>signal-exit": "3.0.7"
+
+hoistPattern:
+  - "*"
+  - "!proper-lockfile"
+  - "!signal-exit"
+
 allowBuilds:
   '@prisma/engines': true
   '@scarf/scarf': false
   argon2: true
   esbuild: true
-  prisma:  true
-overrides:
-  "proper-lockfile>signal-exit": "3.0.7"
-
-  
+  prisma: true
