@@ -17,6 +17,7 @@ const sensitive_masking_interceptor_1 = require("./modules/security/infra/http/i
 const security_module_1 = require("./modules/security/security.module");
 const shared_module_1 = require("./shared/infra/shared.module");
 const inventory_module_1 = require("./modules/inventory/inventory.module");
+const sales_pos_module_1 = require("./modules/sales-pos/sales-pos.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -26,6 +27,7 @@ exports.AppModule = AppModule = __decorate([
             config_1.ConfigModule.forRoot({ isGlobal: true }),
             throttler_1.ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
             shared_module_1.SharedModule,
+            sales_pos_module_1.SalesPosModule,
             security_module_1.SecurityModule,
             inventory_module_1.InventoryModule,
         ],

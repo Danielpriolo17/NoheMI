@@ -8,11 +8,13 @@ import { SensitiveMaskingInterceptor } from './modules/security/infra/http/inter
 import { SecurityModule } from './modules/security/security.module';
 import { SharedModule } from './shared/infra/shared.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
+import { SalesPosModule } from './modules/sales-pos/sales-pos.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
     SharedModule,
+    SalesPosModule,
     SecurityModule,
     InventoryModule,
   ],
