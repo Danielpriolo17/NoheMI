@@ -16,6 +16,7 @@ const rbac_guard_1 = require("./modules/security/infra/http/guards/rbac.guard");
 const sensitive_masking_interceptor_1 = require("./modules/security/infra/http/interceptors/sensitive-masking.interceptor");
 const security_module_1 = require("./modules/security/security.module");
 const shared_module_1 = require("./shared/infra/shared.module");
+const inventory_module_1 = require("./modules/inventory/inventory.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -26,6 +27,7 @@ exports.AppModule = AppModule = __decorate([
             throttler_1.ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
             shared_module_1.SharedModule,
             security_module_1.SecurityModule,
+            inventory_module_1.InventoryModule,
         ],
         providers: [
             { provide: core_1.APP_GUARD, useClass: throttler_1.ThrottlerGuard },
