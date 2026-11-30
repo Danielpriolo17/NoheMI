@@ -6,5 +6,7 @@ allowBuilds:
   argon2: true
   esbuild: true
   prisma:  true
+overrides:
+  "proper-lockfile>signal-exit": "3.0.7"
 
   
