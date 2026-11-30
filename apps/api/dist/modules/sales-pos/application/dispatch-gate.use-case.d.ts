@@ -33,8 +33,8 @@ export declare class DispatchGateUseCase {
     }): Promise<({
         invoice: {
             customer: {
-                fullName: string;
                 phone: string | null;
+                fullName: string;
                 taxId: string;
             };
             fullNumber: string;
@@ -44,8 +44,8 @@ export declare class DispatchGateUseCase {
         id: string;
         createdAt: Date;
         zone: string | null;
-        status: import("@prisma/client").$Enums.DispatchStatus;
         invoiceId: string;
+        status: import("@prisma/client").$Enums.DispatchStatus;
         orderNumber: string;
         driverName: string | null;
         vehiclePlate: string | null;

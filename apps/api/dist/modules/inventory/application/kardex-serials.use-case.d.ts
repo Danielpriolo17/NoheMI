@@ -29,10 +29,10 @@ export declare class KardexSerialsUseCase {
                 code: string;
             };
         } & {
-            averageCost: import("@prisma/client/runtime/client").Decimal;
             id: string;
             updatedAt: Date;
             warehouseId: string;
+            averageCost: import("@prisma/client/runtime/client").Decimal;
             productId: string;
             physicalQty: import("@prisma/client/runtime/client").Decimal;
             availableQty: import("@prisma/client/runtime/client").Decimal;
@@ -52,13 +52,13 @@ export declare class KardexSerialsUseCase {
                 fullName: string;
             };
         } & {
-            userId: string;
-            unitCost: import("@prisma/client/runtime/client").Decimal;
-            totalCost: import("@prisma/client/runtime/client").Decimal;
             id: string;
             documentType: string;
             createdAt: Date;
             warehouseId: string;
+            userId: string;
+            unitCost: import("@prisma/client/runtime/client").Decimal;
+            totalCost: import("@prisma/client/runtime/client").Decimal;
             productId: string;
             movementType: import("@prisma/client").$Enums.KardexMovementType;
             quantityDelta: import("@prisma/client/runtime/client").Decimal;

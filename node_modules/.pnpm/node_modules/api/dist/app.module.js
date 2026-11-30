@@ -11,15 +11,17 @@ const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
 const core_1 = require("@nestjs/core");
 const throttler_1 = require("@nestjs/throttler");
+const accounting_module_1 = require("./modules/accounting/accounting.module");
+const bi_audit_module_1 = require("./modules/bi-audit/bi-audit.module");
+const inventory_module_1 = require("./modules/inventory/inventory.module");
+const payroll_module_1 = require("./modules/payroll/payroll.module");
+const sales_pos_module_1 = require("./modules/sales-pos/sales-pos.module");
 const jwt_auth_guard_1 = require("./modules/security/infra/http/guards/jwt-auth.guard");
 const rbac_guard_1 = require("./modules/security/infra/http/guards/rbac.guard");
 const sensitive_masking_interceptor_1 = require("./modules/security/infra/http/interceptors/sensitive-masking.interceptor");
 const security_module_1 = require("./modules/security/security.module");
-const shared_module_1 = require("./shared/infra/shared.module");
-const inventory_module_1 = require("./modules/inventory/inventory.module");
-const sales_pos_module_1 = require("./modules/sales-pos/sales-pos.module");
-const accounting_module_1 = require("./modules/accounting/accounting.module");
 const treasury_module_1 = require("./modules/treasury/treasury.module");
+const shared_module_1 = require("./shared/infra/shared.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -29,11 +31,13 @@ exports.AppModule = AppModule = __decorate([
             config_1.ConfigModule.forRoot({ isGlobal: true }),
             throttler_1.ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
             shared_module_1.SharedModule,
-            sales_pos_module_1.SalesPosModule,
             security_module_1.SecurityModule,
             inventory_module_1.InventoryModule,
-            accounting_module_1.AccountingModule,
+            sales_pos_module_1.SalesPosModule,
             treasury_module_1.TreasuryModule,
+            accounting_module_1.AccountingModule,
+            payroll_module_1.PayrollModule,
+            bi_audit_module_1.BiAuditModule,
         ],
         providers: [
             { provide: core_1.APP_GUARD, useClass: throttler_1.ThrottlerGuard },

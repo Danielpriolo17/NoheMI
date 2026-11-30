@@ -31,9 +31,9 @@ export declare class CustodyUseCase {
         storageDays: number;
         exceedsStoragePolicy: boolean;
         customer: {
-            fullName: string;
             id: string;
             phone: string | null;
+            fullName: string;
             taxId: string;
         };
         pendingItems: {

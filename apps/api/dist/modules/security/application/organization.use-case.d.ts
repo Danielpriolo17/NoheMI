@@ -17,9 +17,9 @@ export declare class OrganizationUseCase {
     }, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;
     listBranches(): Promise<({
         warehouses: {
+            id: string;
             branchId: string;
             isActive: boolean;
-            id: string;
             createdAt: Date;
             updatedAt: Date;
             name: string;
@@ -30,8 +30,8 @@ export declare class OrganizationUseCase {
             allowsReceiving: boolean;
         }[];
     } & {
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
@@ -58,8 +58,8 @@ export declare class OrganizationUseCase {
         barcode?: string;
     }, ipAddress?: string): Promise<Result<Record<string, unknown>, DomainError>>;
     listWarehouseLocations(warehouseId: string): Promise<{
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         warehouseId: string;
         zone: string;
         aisle: string;

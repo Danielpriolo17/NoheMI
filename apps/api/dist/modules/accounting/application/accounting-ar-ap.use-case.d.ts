@@ -35,19 +35,19 @@ export declare class AccountingArApUseCase {
         from?: string;
         to?: string;
     }): Promise<{
-        branchId: string;
         category: string;
         id: string;
+        branchId: string;
         createdAt: Date;
-        supplierInvoiceNum: string;
-        createdBy: string;
-        taxAmount: import("@prisma/client/runtime/client").Decimal;
-        amount: import("@prisma/client/runtime/client").Decimal;
         costType: string;
         thirdPartyTaxId: string;
         thirdPartyName: string;
+        supplierInvoiceNum: string;
         sourceFund: string;
+        amount: import("@prisma/client/runtime/client").Decimal;
+        taxAmount: import("@prisma/client/runtime/client").Decimal;
         supportFileUrl: string | null;
+        createdBy: string;
         expenseDate: Date;
     }[]>;
     getAccountsReceivableAging(customerId?: string): Promise<{
@@ -71,11 +71,11 @@ export declare class AccountingArApUseCase {
         };
         id: string;
         createdAt: Date;
-        status: string;
-        goodsReceiptId: string | null;
         supplierInvoiceNum: string;
-        supplierId: string;
         dueDate: Date;
+        status: string;
+        supplierId: string;
+        goodsReceiptId: string | null;
         earlyPayDeadline: Date | null;
     }[]>;
     payAccountPayable(actor: AuthenticatedUser, accountPayableId: string, input: {

@@ -15,9 +15,9 @@ export declare class InventoryCatalogController {
         createdAt: Date;
         name: string;
         code: string;
+        minMarginPercent: import("@prisma/client/runtime/client").Decimal;
         parentId: string | null;
         maxShrinkagePercent: import("@prisma/client/runtime/client").Decimal;
-        minMarginPercent: import("@prisma/client/runtime/client").Decimal;
     }[]>;
     createBrand(actor: AuthenticatedUser, dto: CreateBrandDto, req: Request): Promise<{
         id: string;
@@ -33,8 +33,8 @@ export declare class InventoryCatalogController {
     fastSearch(query?: string, warehouseId?: string, limitRaw?: string): Promise<import("../../application/catalog.use-case").FastSearchRow[]>;
     getProduct(productId: string): Promise<{
         taxRule: {
-            isActive: boolean;
             id: string;
+            isActive: boolean;
             createdAt: Date;
             name: string;
             code: string;
@@ -48,9 +48,9 @@ export declare class InventoryCatalogController {
             createdAt: Date;
             name: string;
             code: string;
+            minMarginPercent: import("@prisma/client/runtime/client").Decimal;
             parentId: string | null;
             maxShrinkagePercent: import("@prisma/client/runtime/client").Decimal;
-            minMarginPercent: import("@prisma/client/runtime/client").Decimal;
         };
         brand: {
             id: string;
@@ -64,8 +64,8 @@ export declare class InventoryCatalogController {
                     code: string;
                 };
             } & {
-                isActive: boolean;
                 id: string;
+                isActive: boolean;
                 warehouseId: string;
                 zone: string;
                 aisle: string;
@@ -85,10 +85,10 @@ export declare class InventoryCatalogController {
                 code: string;
             };
         } & {
-            averageCost: import("@prisma/client/runtime/client").Decimal;
             id: string;
             updatedAt: Date;
             warehouseId: string;
+            averageCost: import("@prisma/client/runtime/client").Decimal;
             productId: string;
             physicalQty: import("@prisma/client/runtime/client").Decimal;
             availableQty: import("@prisma/client/runtime/client").Decimal;
@@ -171,13 +171,12 @@ export declare class InventoryCatalogController {
             relationType: string;
         })[];
     } & {
-        isActive: boolean;
         id: string;
+        isActive: boolean;
         createdAt: Date;
         updatedAt: Date;
         name: string;
         description: string | null;
-        minMarginPercent: import("@prisma/client/runtime/client").Decimal | null;
         sku: string;
         manufacturerRef: string | null;
         categoryId: string;
@@ -188,6 +187,7 @@ export declare class InventoryCatalogController {
         weightKg: import("@prisma/client/runtime/client").Decimal;
         volumeM3: import("@prisma/client/runtime/client").Decimal;
         baseSalePrice: import("@prisma/client/runtime/client").Decimal;
+        minMarginPercent: import("@prisma/client/runtime/client").Decimal | null;
         isKit: boolean;
         requiresSerial: boolean;
         isCuttable: boolean;

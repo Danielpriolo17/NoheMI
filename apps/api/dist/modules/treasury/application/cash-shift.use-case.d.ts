@@ -55,13 +55,14 @@ export declare class CashShiftUseCase {
         drops: {
             id: string;
             createdAt: Date;
-            receivedBy: string;
-            cashShiftId: string;
-            destination: string;
             amount: import("@prisma/client/runtime/client").Decimal;
+            cashShiftId: string;
+            receivedBy: string;
+            destination: string;
             handedBy: string;
         }[];
     } & {
+        id: string;
         branchId: string;
         terminalId: string;
         expectedCash: import("@prisma/client/runtime/client").Decimal | null;
@@ -69,10 +70,9 @@ export declare class CashShiftUseCase {
         expectedTransfers: import("@prisma/client/runtime/client").Decimal | null;
         expectedChecks: import("@prisma/client/runtime/client").Decimal | null;
         cashDifference: import("@prisma/client/runtime/client").Decimal | null;
-        id: string;
+        closedAt: Date | null;
         status: import("@prisma/client").$Enums.CashShiftStatus;
         cashierId: string;
-        closedAt: Date | null;
         openingFloat: import("@prisma/client/runtime/client").Decimal;
         declaredCash: import("@prisma/client/runtime/client").Decimal | null;
         declaredCards: import("@prisma/client/runtime/client").Decimal | null;
