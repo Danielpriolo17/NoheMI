@@ -18,6 +18,8 @@ const security_module_1 = require("./modules/security/security.module");
 const shared_module_1 = require("./shared/infra/shared.module");
 const inventory_module_1 = require("./modules/inventory/inventory.module");
 const sales_pos_module_1 = require("./modules/sales-pos/sales-pos.module");
+const accounting_module_1 = require("./modules/accounting/accounting.module");
+const treasury_module_1 = require("./modules/treasury/treasury.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -30,6 +32,8 @@ exports.AppModule = AppModule = __decorate([
             sales_pos_module_1.SalesPosModule,
             security_module_1.SecurityModule,
             inventory_module_1.InventoryModule,
+            accounting_module_1.AccountingModule,
+            treasury_module_1.TreasuryModule,
         ],
         providers: [
             { provide: core_1.APP_GUARD, useClass: throttler_1.ThrottlerGuard },

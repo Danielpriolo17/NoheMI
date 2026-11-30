@@ -9,6 +9,8 @@ import { SecurityModule } from './modules/security/security.module';
 import { SharedModule } from './shared/infra/shared.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { SalesPosModule } from './modules/sales-pos/sales-pos.module';
+import { AccountingModule } from './modules/accounting/accounting.module';
+import { TreasuryModule } from './modules/treasury/treasury.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -17,6 +19,8 @@ import { SalesPosModule } from './modules/sales-pos/sales-pos.module';
     SalesPosModule,
     SecurityModule,
     InventoryModule,
+    AccountingModule,
+    TreasuryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
