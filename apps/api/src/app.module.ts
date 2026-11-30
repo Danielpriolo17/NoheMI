@@ -7,13 +7,14 @@ import { RbacGuard } from './modules/security/infra/http/guards/rbac.guard';
 import { SensitiveMaskingInterceptor } from './modules/security/infra/http/interceptors/sensitive-masking.interceptor';
 import { SecurityModule } from './modules/security/security.module';
 import { SharedModule } from './shared/infra/shared.module';
-
+import { InventoryModule } from './modules/inventory/inventory.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 120 }]),
     SharedModule,
     SecurityModule,
+    InventoryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
