@@ -160,11 +160,11 @@ export declare class SecurityAdminController {
         branchId: string | null;
         terminalId: string | null;
         createdAt: Date;
-        action: string;
         module: string;
         entityName: string;
         supervisorId: string | null;
         ipAddress: string | null;
+        action: string;
         entityId: string;
         beforeData: import("@prisma/client/runtime/client").JsonValue | null;
         afterData: import("@prisma/client/runtime/client").JsonValue | null;
