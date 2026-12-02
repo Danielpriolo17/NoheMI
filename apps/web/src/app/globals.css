@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+/* Modo Alto Contraste para bodegas y patios con iluminación irregular (RNF-05) */
+html[data-contrast="high"] body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast="high"] header,
+html[data-contrast="high"] section,
+html[data-contrast="high"] article,
+html[data-contrast="high"] table {
+  background-color: #000000 !important;
+  border-color: #facc15 !important;
+  color: #ffffff !important;
+}
+
+html[data-contrast="high"] input,
+html[data-contrast="high"] select,
+html[data-contrast="high"] textarea {
+  background-color: #000000 !important;
+  color: #facc15 !important;
+  border-color: #ffffff !important;
+  border-width: 2px !important;
+}
